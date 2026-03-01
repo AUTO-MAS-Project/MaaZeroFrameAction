@@ -22,7 +22,6 @@
 
 当前已实现：
 
-- 1 帧部署干员
 - 1 帧选中干员
 - 1 帧技能释放
 - 1 帧撤退干员
@@ -33,10 +32,12 @@
 
 | 按键 | 功能 |
 | --- | --- |
-| s | 任意状态按住待部署区干员不放，再按键拾取干员 |
-| w | 鼠标悬浮或按住已部署干员，再按键选中干员 |
-| r | 鼠标悬浮或按住已部署干员，再按键打开干员技能 |
-| t | 鼠标悬浮或按住已部署干员，再按键撤退干员 |
+| f10 | 工具功能启用/禁用 |
+| w | 鼠标悬浮在已部署干员上，按键选中干员 |
+| r | 鼠标悬浮在已部署干员上，按键使用干员技能 |
+| t | 鼠标悬浮在已部署干员上，按键撤退干员 |
+| f | 让游戏向前进 1 帧 |
+| space | 自定义退出、暂停键位 |
 
 ## 重要声明 / Important Notice
 
@@ -54,6 +55,14 @@
 ---
 
 # 使用方法 / Usage
+
+<div style="border: 1px solid #ddd; border-left: 5px solid #007bff; padding: 16px; border-radius: 6px; background-color: #f9f9f9; margin: 15px 0; line-height: 1.6; color: #333;">
+  <strong>⚠️ 注意：</strong> 在使用本工具时，您需要保证：
+  <ul style="margin: 8px 0 0 20px; padding: 0;">
+    <li>明日方舟 <code>设置 -> 游戏 -> UI缩放</code> 需设为 <code>100%</code></li>
+    <li>明日方舟分辨率需为 <code>16:9</code>，推荐设置 <code>720×1280</code> 或 <code>1080×1920</code></li>
+  </ul>
+</div>
 
 - 直接使用发行版
 

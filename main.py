@@ -126,8 +126,7 @@ class SettingsWindow:
 
     # 配置项映射：(配置组, 配置名, 中文描述)
     CONFIG_ITEMS = [
-        ("Key", "Pause", "暂停/继续划火柴"),
-        ("Key", "SelectDeployable", "选中待部署区干员"),
+        ("Key", "Pause", "工具功能启用/禁用"),
         ("Key", "SelectDeployed", "选中已部署干员"),
         ("Key", "UseSkill", "释放技能"),
         ("Key", "Retreat", "撤退干员"),
@@ -138,7 +137,7 @@ class SettingsWindow:
     def __init__(self):
         self.root = tk.Tk()
         self.root.title("明日方舟PC端划火柴工具")
-        self.root.geometry("500x550")
+        self.root.geometry("500x500")
         self.root.resizable(False, False)
 
         # 设置窗口图标
@@ -387,11 +386,11 @@ class SettingsWindow:
         try:
             # 直接在这里更新，避免额外的函数调用
             if Config.paused:
-                if self.status_label.cget("text") != "已暂停":
-                    self.status_label.config(text="已暂停", fg="red")
+                if self.status_label.cget("text") != "禁用":
+                    self.status_label.config(text="禁用", fg="red")
             else:
-                if self.status_label.cget("text") != "运行中":
-                    self.status_label.config(text="运行中", fg="green")
+                if self.status_label.cget("text") != "启用":
+                    self.status_label.config(text="启用", fg="green")
             # 继续调度下一次更新
             self.root.after(1000, self._schedule_status_update)
         except:

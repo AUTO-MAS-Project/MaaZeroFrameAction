@@ -26,7 +26,6 @@ class _Config(ConfigBase):
     """全局配置"""
 
     Key_Pause = ConfigItem("Key", "Pause", "f10", KeyValidator("f10"))
-    Key_SelectDeployable = ConfigItem("Key", "SelectDeployable", "s", KeyValidator("s"))
     Key_SelectDeployed = ConfigItem("Key", "SelectDeployed", "w", KeyValidator("w"))
     Key_UseSkill = ConfigItem("Key", "UseSkill", "r", KeyValidator("r"))
     Key_Retreat = ConfigItem("Key", "Retreat", "t", KeyValidator("t"))

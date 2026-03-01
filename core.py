@@ -24,9 +24,11 @@ import json
 import win32gui
 import threading
 import pyautogui
+import pygetwindow
 from loguru import logger
 from pynput import keyboard
 from pathlib import Path
+
 
 from maa.tasker import Tasker
 from maa.toolkit import Toolkit
@@ -49,48 +51,6 @@ from config import Config
 resource = Resource()
 
 
-@resource.custom_action("Play Select Deployable")
-class PlaySelectDeployable(CustomAction):
-
-    def run(self, context: Context, argv: CustomAction.RunArg) -> bool:
-
-        logger.info("开始执行战斗时选中待部署区干员动作")
-
-        try:
-            pyautogui.move(0, -10)
-            pyautogui.press("esc")
-            sleep(16)
-            pyautogui.move(0, 10)
-        except Exception as e:
-            logger.exception(f"执行战斗时选中待部署区干员动作时出错：{e}")
-            return False
-
-        logger.success("成功执行战斗时选中待部署区干员动作")
-        return True
-
-
-@resource.custom_action("Pause Select Deployable")
-class PauseSelectDeployable(CustomAction):
-
-    def run(self, context: Context, argv: CustomAction.RunArg) -> bool:
-
-        logger.info("开始执行暂停时选中待部署区干员动作")
-
-        try:
-            pyautogui.press("esc")
-            sleep(17)
-            pyautogui.move(0, -10)
-            pyautogui.press("esc")
-            sleep(17)
-            pyautogui.move(0, 10)
-        except Exception as e:
-            logger.exception(f"执行暂停时选中待部署区干员动作时出错：{e}")
-            return False
-
-        logger.success("成功执行暂停时选中待部署区干员动作")
-        return True
-
-
 @resource.custom_action("Play Select Deployed")
 class PlaySelectDeployed(CustomAction):
 
@@ -99,8 +59,14 @@ class PlaySelectDeployed(CustomAction):
         logger.info("开始执行战斗时选中已部署干员动作")
 
         try:
+            cur_x, cur_y = pyautogui.position()
+            x, y = get_pause_position()
+
             pyautogui.click()
-            pyautogui.press("esc")
+            sleep(17)
+            pyautogui.click(x, y)
+            sleep(17)
+            pyautogui.moveTo(cur_x, cur_y)
 
         except Exception as e:
             logger.exception(f"执行战斗时选中已部署干员动作时出错：{e}")
@@ -118,10 +84,16 @@ class PauseSelectDeployed(CustomAction):
         logger.info("开始执行暂停时选中已部署干员动作")
 
         try:
-            pyautogui.press("esc")
+            cur_x, cur_y = pyautogui.position()
+            x, y = get_pause_position()
+
+            pyautogui.click(x, y)
             sleep(17)
-            pyautogui.click()
-            pyautogui.press("esc")
+            pyautogui.click(cur_x, cur_y)
+            sleep(17)
+            pyautogui.click(x, y)
+            sleep(17)
+            pyautogui.moveTo(cur_x, cur_y)
 
         except Exception as e:
             logger.exception(f"执行暂停时选中已部署干员动作时出错：{e}")
@@ -138,8 +110,12 @@ class PlaySkill(CustomAction):
 
         logger.info("开始执行战斗时释放技能动作")
         try:
+            cur_x, cur_y = pyautogui.position()
+            x, y = get_pause_position()
+
             pyautogui.click()
-            pyautogui.press("esc")
+            sleep(17)
+            pyautogui.click(x, y)
 
         except Exception as e:
             logger.exception(f"执行战斗时释放技能动作时出错：{e}")
@@ -157,11 +133,14 @@ class PauseSkill(CustomAction):
         logger.info("开始执行暂停时释放技能动作")
 
         try:
-            pyautogui.press("esc")
+            cur_x, cur_y = pyautogui.position()
+            x, y = get_pause_position()
+
+            pyautogui.click(x, y)
             sleep(17)
-            pyautogui.click()
-            pyautogui.press("esc")
-            time.sleep(1)
+            pyautogui.click(cur_x, cur_y)
+            sleep(17)
+            pyautogui.click(x, y)
 
         except Exception as e:
             logger.exception(f"执行暂停时释放技能动作时出错：{e}")
@@ -179,8 +158,12 @@ class PlayRetreat(CustomAction):
         logger.info("开始执行战斗时撤退干员动作")
 
         try:
+            cur_x, cur_y = pyautogui.position()
+            x, y = get_pause_position()
+
             pyautogui.click()
-            pyautogui.press("esc")
+            sleep(17)
+            pyautogui.click(x, y)
 
         except Exception as e:
             logger.exception(f"执行战斗时撤退干员动作时出错：{e}")
@@ -198,10 +181,14 @@ class PauseRetreat(CustomAction):
         logger.info("开始执行暂停时撤退干员动作")
 
         try:
-            pyautogui.press("esc")
+            cur_x, cur_y = pyautogui.position()
+            x, y = get_pause_position()
+
+            pyautogui.click(x, y)
             sleep(17)
-            pyautogui.click()
-            pyautogui.press("esc")
+            pyautogui.click(cur_x, cur_y)
+            sleep(17)
+            pyautogui.click(x, y)
 
         except Exception as e:
             logger.exception(f"执行暂停时撤退干员动作时出错：{e}")
@@ -219,9 +206,14 @@ class NextFrame_0_2x(CustomAction):
         logger.info("开始执行0.2倍速下一帧动作")
 
         try:
-            pyautogui.press("esc")
+            cur_x, cur_y = pyautogui.position()
+            x, y = get_pause_position()
+
+            pyautogui.click(x, y)
             sleep(165)
-            pyautogui.press("esc")
+            pyautogui.click(x, y)
+            sleep(17)
+            pyautogui.moveTo(cur_x, cur_y)
 
         except Exception as e:
             logger.exception(f"执行0.2倍速下一帧动作时出错：{e}")
@@ -239,9 +231,14 @@ class NextFrame_1x(CustomAction):
         logger.info("开始执行1倍速下一帧动作")
 
         try:
-            pyautogui.press("esc")
+            cur_x, cur_y = pyautogui.position()
+            x, y = get_pause_position()
+
+            pyautogui.click(x, y)
             sleep(32)
-            pyautogui.press("esc")
+            pyautogui.click(x, y)
+            sleep(17)
+            pyautogui.moveTo(cur_x, cur_y)
 
         except Exception as e:
             logger.exception(f"执行1倍速下一帧动作时出错：{e}")
@@ -259,9 +256,14 @@ class NextFrame_2x(CustomAction):
         logger.info("开始执行2倍速下一帧动作")
 
         try:
-            pyautogui.press("esc")
+            cur_x, cur_y = pyautogui.position()
+            x, y = get_pause_position()
+
+            pyautogui.click(x, y)
             sleep(17)
-            pyautogui.press("esc")
+            pyautogui.click(x, y)
+            sleep(17)
+            pyautogui.moveTo(cur_x, cur_y)
 
         except Exception as e:
             logger.exception(f"执行2倍速下一帧动作时出错：{e}")
@@ -298,6 +300,7 @@ Toolkit.init_option(Path.cwd())
 resource.post_bundle(Path.cwd() / "res").wait()
 
 arknights_hwnd = -1
+arknights_window = None
 
 tasker = Tasker()
 
@@ -333,10 +336,7 @@ def on_key_release(key: keyboard.Key | keyboard.KeyCode | None) -> None:
         logger.warning("未检测到明日方舟窗口或任务器未初始化，按键操作无效")
         return
 
-    if k == Config.get("Key", "SelectDeployable"):
-        logger.info("触发选中待部署区干员")
-        tasker.post_task("选中待部署区干员")
-    elif k == Config.get("Key", "SelectDeployed"):
+    if k == Config.get("Key", "SelectDeployed"):
         logger.info("触发选中已部署干员")
         tasker.post_task("选中已部署干员")
     elif k == Config.get("Key", "UseSkill"):
@@ -350,7 +350,13 @@ def on_key_release(key: keyboard.Key | keyboard.KeyCode | None) -> None:
         tasker.post_task("下一帧")
     elif k == Config.get("Key", "AnotherQuit"):
         logger.info("触发退出/暂停额外键位")
-        pyautogui.press("esc")
+
+        cur_x, cur_y = pyautogui.position()
+        x, y = get_pause_position()
+
+        pyautogui.click(x, y)
+        sleep(17)
+        pyautogui.moveTo(cur_x, cur_y)
 
 
 listener = keyboard.Listener(on_release=on_key_release)
@@ -359,20 +365,43 @@ listener = keyboard.Listener(on_release=on_key_release)
 def reconnect_arknights(hwnd: int):
     """重新连接明日方舟"""
 
-    global controller, tasker
+    global controller, tasker, arknights_window
 
     controller = Win32Controller(
         hWnd=hwnd,
         screencap_method=MaaWin32ScreencapMethodEnum.FramePool,
-        mouse_method=MaaWin32InputMethodEnum.PostMessageWithCursorPos,
+        mouse_method=MaaWin32InputMethodEnum.Seize,
     )
     controller.post_connection().wait()
     tasker.bind(resource, controller)
+
+    arknights_window = pygetwindow.getWindowsWithTitle("明日方舟")
 
     if tasker.inited:
         logger.success("重新连接成功")
     else:
         logger.error("重新连接失败")
+
+
+def get_pause_position():
+
+    global arknights_window
+
+    if not arknights_window:
+        raise RuntimeError("未检测到明日方舟窗口")
+
+    else:
+        win = arknights_window[0]  # 取第一个匹配窗口
+
+        # 确保窗口存在且可见
+        if win.isMinimized:
+            win.restore()
+        if not win.isActive:
+            win.activate()
+
+        return int(win.left + 1200 / 1280 * win.width), int(
+            win.top + 50 / 720 * win.height
+        )
 
 
 class _ConnectTask:

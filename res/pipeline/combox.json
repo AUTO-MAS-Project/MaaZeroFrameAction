@@ -1,37 +1,4 @@
 {
-    "选中待部署区干员": {
-        "post_delay": 0,
-        "next": [
-            "暂停选中待部署区干员",
-            "战斗选中待部署区干员"
-        ]
-    },
-    "暂停选中待部署区干员": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            1164,
-            32,
-            33,
-            29
-        ],
-        "template": "combat/pause.png",
-        "pre_delay": 0,
-        "action": "Custom",
-        "custom_action": "Pause Select Deployable"
-    },
-    "战斗选中待部署区干员": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            1164,
-            32,
-            33,
-            29
-        ],
-        "template": "combat/play.png",
-        "pre_delay": 0,
-        "action": "Custom",
-        "custom_action": "Play Select Deployable"
-    },
     "选中已部署干员": {
         "post_delay": 0,
         "next": [
@@ -42,10 +9,10 @@
     "暂停选中已部署干员": {
         "recognition": "TemplateMatch",
         "roi": [
-            1164,
-            32,
-            33,
-            29
+            1186,
+            38,
+            42,
+            34
         ],
         "template": "combat/pause.png",
         "pre_delay": 0,
@@ -55,10 +22,10 @@
     "战斗选中已部署干员": {
         "recognition": "TemplateMatch",
         "roi": [
-            1164,
-            32,
-            33,
-            29
+            1186,
+            38,
+            42,
+            34
         ],
         "template": "combat/play.png",
         "pre_delay": 0,
@@ -75,10 +42,10 @@
     "暂停释放技能": {
         "recognition": "TemplateMatch",
         "roi": [
-            1164,
-            32,
-            33,
-            29
+            1186,
+            38,
+            42,
+            34
         ],
         "template": "combat/pause.png",
         "pre_delay": 0,
@@ -93,10 +60,10 @@
     "战斗释放技能": {
         "recognition": "TemplateMatch",
         "roi": [
-            1164,
-            32,
-            33,
-            29
+            1186,
+            38,
+            42,
+            34
         ],
         "template": "combat/play.png",
         "pre_delay": 0,
@@ -111,6 +78,7 @@
     "点击技能": {
         "recognition": "TemplateMatch",
         "template": "combat/skill.png",
+        "threshold": 0.8,
         "pre_delay": 0,
         "action": "Click",
         "target_offset": [
@@ -130,10 +98,10 @@
     "暂停撤退干员": {
         "recognition": "TemplateMatch",
         "roi": [
-            1164,
-            32,
-            33,
-            29
+            1186,
+            38,
+            42,
+            34
         ],
         "template": "combat/pause.png",
         "pre_delay": 0,
@@ -147,10 +115,10 @@
     "战斗撤退干员": {
         "recognition": "TemplateMatch",
         "roi": [
-            1164,
-            32,
-            33,
-            29
+            1186,
+            38,
+            42,
+            34
         ],
         "template": "combat/play.png",
         "pre_delay": 0,
@@ -178,10 +146,10 @@
     "0.2x下一帧": {
         "recognition": "TemplateMatch",
         "roi": [
-            1062,
-            25,
-            47,
-            43
+            1072,
+            28,
+            50,
+            53
         ],
         "template": "combat/0.2x.png",
         "pre_delay": 0,
@@ -191,10 +159,10 @@
     "1x下一帧": {
         "recognition": "TemplateMatch",
         "roi": [
-            1062,
-            25,
-            47,
-            43
+            1072,
+            28,
+            50,
+            53
         ],
         "template": "combat/1x.png",
         "pre_delay": 0,
@@ -204,10 +172,10 @@
     "2x下一帧": {
         "recognition": "TemplateMatch",
         "roi": [
-            1062,
-            25,
-            47,
-            43
+            1072,
+            28,
+            50,
+            53
         ],
         "template": "combat/2x.png",
         "pre_delay": 0,
@@ -217,40 +185,40 @@
     "识别暂停": {
         "recognition": "TemplateMatch",
         "roi": [
-            1164,
-            32,
-            33,
-            29
+            1186,
+            38,
+            42,
+            34
         ],
         "template": "combat/pause.png"
     },
     "识别继续": {
         "recognition": "TemplateMatch",
         "roi": [
-            1164,
-            32,
-            33,
-            29
+            1186,
+            38,
+            42,
+            34
         ],
         "template": "combat/play.png"
     },
     "识别1x": {
         "recognition": "TemplateMatch",
         "roi": [
-            1062,
-            25,
-            47,
-            43
+            1072,
+            28,
+            50,
+            53
         ],
         "template": "combat/1x.png"
     },
     "识别2x": {
         "recognition": "TemplateMatch",
         "roi": [
-            1062,
-            25,
-            47,
-            43
+            1072,
+            28,
+            50,
+            53
         ],
         "template": "combat/2x.png"
     },
