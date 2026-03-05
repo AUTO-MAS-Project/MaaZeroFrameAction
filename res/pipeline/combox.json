@@ -78,7 +78,13 @@
     "点击技能": {
         "recognition": "TemplateMatch",
         "template": "combat/skill.png",
-        "threshold": 0.8,
+        "roi": [
+            750,
+            400,
+            200,
+            200
+        ],
+        "threshold": 0.3,
         "pre_delay": 0,
         "action": "Click",
         "target_offset": [
@@ -132,6 +138,13 @@
     "点击撤退": {
         "recognition": "TemplateMatch",
         "template": "combat/retreat.png",
+        "roi": [
+            500,
+            125,
+            200,
+            175
+        ],
+        "threshold": 0.3,
         "pre_delay": 0,
         "action": "Click"
     },
