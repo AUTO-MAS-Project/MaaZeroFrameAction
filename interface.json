@@ -1,0 +1,56 @@
+{
+    "interface_version": 2,
+    "name": "MaaZeroFrameAction",
+    "icon": "res/MZFA.ico",
+    "mirrorchyan_multiplatform": false,
+    "github": "https://github.com/AUTO-MAS-Project/MaaZeroFrameAction",
+    "version": "0.1.0",
+    "contact": "https://auto-mas.top/",
+    "license": "GPL-3.0",
+    "controller": [
+        {
+            "name": "明日方舟PC端",
+            "type": "Win32",
+            "permission_required": true,
+            "window_regex": "明日方舟"
+        }
+    ],
+    "resource": [
+        {
+            "name": "MaaZeroFrameActionResource",
+            "path": [
+                "res"
+            ]
+        }
+    ],
+    "task": [
+        {
+            "name": "选中已部署干员",
+            "entry": "选中已部署干员",
+            "controller": [
+                "明日方舟PC端"
+            ]
+        },
+        {
+            "name": "释放技能",
+            "entry": "释放技能",
+            "controller": [
+                "明日方舟PC端"
+            ]
+        },
+        {
+            "name": "撤退干员",
+            "entry": "撤退干员",
+            "controller": [
+                "明日方舟PC端"
+            ]
+        },
+        {
+            "name": "下一帧",
+            "entry": "下一帧",
+            "controller": [
+                "明日方舟PC端"
+            ]
+        }
+    ]
+}
