@@ -110,12 +110,12 @@ class PlaySkill(CustomAction):
 
         logger.info("开始执行战斗时释放技能动作")
         try:
-            cur_x, cur_y = pyautogui.position()
             x, y = get_pause_position()
 
             pyautogui.click()
             sleep(17)
             pyautogui.click(x, y)
+            time.sleep(0.2)
 
         except Exception as e:
             logger.exception(f"执行战斗时释放技能动作时出错：{e}")
@@ -141,6 +141,7 @@ class PauseSkill(CustomAction):
             pyautogui.click(cur_x, cur_y)
             sleep(17)
             pyautogui.click(x, y)
+            time.sleep(0.2)
 
         except Exception as e:
             logger.exception(f"执行暂停时释放技能动作时出错：{e}")
@@ -158,12 +159,12 @@ class PlayRetreat(CustomAction):
         logger.info("开始执行战斗时撤退干员动作")
 
         try:
-            cur_x, cur_y = pyautogui.position()
             x, y = get_pause_position()
 
             pyautogui.click()
             sleep(17)
             pyautogui.click(x, y)
+            time.sleep(0.2)
 
         except Exception as e:
             logger.exception(f"执行战斗时撤退干员动作时出错：{e}")
@@ -189,6 +190,7 @@ class PauseRetreat(CustomAction):
             pyautogui.click(cur_x, cur_y)
             sleep(17)
             pyautogui.click(x, y)
+            time.sleep(0.2)
 
         except Exception as e:
             logger.exception(f"执行暂停时撤退干员动作时出错：{e}")
