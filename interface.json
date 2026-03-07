@@ -12,7 +12,9 @@
             "name": "明日方舟PC端",
             "type": "Win32",
             "permission_required": true,
-            "window_regex": "明日方舟"
+            "win32": {
+                "window_regex": "明日方舟"
+            }
         }
     ],
     "resource": [
